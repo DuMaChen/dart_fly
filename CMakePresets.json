@@ -1,0 +1,27 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "arm-debug", "displayName": "F411 ARM Debug", "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/arm-debug",
+      "toolchainFile": "${sourceDir}/cmake/arm-none-eabi.cmake",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug"}
+    },
+    {
+      "name": "arm-release", "inherits": "arm-debug",
+      "binaryDir": "${sourceDir}/build/arm-release",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"}
+    },
+    {
+      "name": "host-tests", "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/host-tests",
+      "cacheVariables": {"FLY_HOST_TESTS": "ON", "CMAKE_BUILD_TYPE": "Debug"}
+    }
+  ],
+  "buildPresets": [
+    {"name":"arm-debug", "configurePreset":"arm-debug"},
+    {"name":"arm-release", "configurePreset":"arm-release"},
+    {"name":"host-tests", "configurePreset":"host-tests"}
+  ],
+  "testPresets": [{"name":"host-tests", "configurePreset":"host-tests", "output":{"outputOnFailure":true}}]
+}

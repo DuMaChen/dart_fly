@@ -1,0 +1,9 @@
+/build/
+/CMakeUserPresets.json
+/.idea/
+/.awb/
+__pycache__/
+*.pyc
+*.su
+*.o
+*.exe
